@@ -36,14 +36,14 @@ npm --prefix client run build
 npm --prefix client run test:e2e
 ```
 
-Testy nepoužívají veřejnou síť. Jednotkové testy ověřují půlhodinové časy a délky, výpočet obsazenosti v klientském formuláři, tvar POSTu, potvrzení a zpracování 409. Integrační E2E spustí skutečnou Angular vývojovou aplikaci i server API na náhodných lokálních portech s dočasnou SQLite databází; ověří servírování klientské stránky, přístup k API přes vývojovou proxy, rezervaci více drah, konflikt 409, obnovení dostupnosti a následnou rezervaci volné dráhy přes klientský ReservationWorkflow. Odeslání rezervace v tomto testu volá workflow přímo, nikoli formulář přes DOM. Nejde tedy o automatizaci formuláře v prohlížeči: runner nemá dostupný Chromium/Firefox ani Playwright/Puppeteer. Testy používají pouze localhost, bez veřejné sítě. E2E vyžaduje Node.js s podporou node:sqlite (Node.js 22.13+).
+Testy nepoužívají veřejnou síť. Jednotkové testy ověřují půlhodinové časy a délky, výpočet obsazenosti v klientském formuláři, tvar POSTu, potvrzení a zpracování 409. `test:e2e` spustí Angular dev server a skutečné API se dočasnou SQLite databází. Přes proxy ověří rezervaci více drah, konflikt 409, obnovení dostupnosti a další rezervaci volné dráhy. Rezervace se posílá přes `ReservationWorkflow`, nikoli přes formulář v DOM. V tomto prostředí nejsou dostupné Chromium/Firefox ani Playwright/Puppeteer/DOM runner, takže tento E2E test není prohlížečovým testem formuláře. Testy používají pouze localhost; E2E vyžaduje Node.js 22.13+ (`node:sqlite`).
 
 ## Ověření v tomto tasku
 
-Ověřeno v tomto worktree (Node.js v24.22.3, npm 11.19.1):
+Node.js v24.22.3, npm 11.19.1; všechny kontroly prošly:
 
-- `npm --prefix client test` — úspěch, 4 testy prošly.
-- `npm --prefix client run build` — úspěch, produkční Angular build vytvořen v `client/dist/bowling-client`.
-- `npm --prefix client run test:e2e` — úspěch, 1 integrační/e2e scénář prošel; skutečný klient i server komunikovaly přes vývojovou API proxy.
+- `npm --prefix client test` — 4 testy.
+- `npm --prefix client run build` — produkční Angular build.
+- `npm --prefix client run test:e2e` — 1 lokální integrační test.
 
-Závislosti byly připraveny task runnerem; všechny tři uvedené kontroly byly spuštěny lokálně bez veřejné sítě.
+Závislosti připravil task runner. Browser/DOM test formuláře nebyl spuštěn; jeho omezení je uvedeno výše.
