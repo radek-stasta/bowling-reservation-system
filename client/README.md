@@ -36,7 +36,7 @@ npm --prefix client run build
 npm --prefix client run test:e2e
 ```
 
-Testy nepoužívají veřejnou síť. Jednotkové testy ověřují půlhodinové časy a délky, výpočet obsazenosti v klientském formuláři, tvar POSTu, potvrzení a zpracování 409. `test:e2e` spustí Angular dev server a skutečné API se dočasnou SQLite databází. Přes proxy ověří rezervaci více drah, konflikt 409, obnovení dostupnosti a další rezervaci volné dráhy. Rezervace se posílá přes `ReservationWorkflow`, nikoli přes formulář v DOM. V tomto prostředí nejsou dostupné Chromium/Firefox ani Playwright/Puppeteer/DOM runner, takže tento E2E test není prohlížečovým testem formuláře. Testy používají pouze localhost; E2E vyžaduje Node.js 22.13+ (`node:sqlite`).
+Testy nepoužívají veřejnou síť. Jednotkové testy ověřují půlhodinové časy a délky, výpočet obsazenosti v klientském formuláři, tvar POSTu, potvrzení a zpracování 409. `test:e2e` spustí Angular dev server a skutečné API se dočasnou SQLite databází. Přes proxy ověří rezervaci více drah, konflikt 409, obnovení dostupnosti a další rezervaci volné dráhy. Rezervace se posílá přes `ReservationWorkflow`, nikoli přes formulář v DOM. DOM/prohlížečový test formuláře zde nelze spustit: kontrola prostředí nenašla spustitelný Chromium/Chrome ani Firefox a v klientských závislostech nejsou Playwright, Puppeteer, jsdom ani happy-dom. Proto tento E2E test není vydáván za test formuláře v DOM. Testy používají pouze localhost; E2E vyžaduje Node.js 22.13+ (`node:sqlite`).
 
 ## Ověření v tomto tasku
 
